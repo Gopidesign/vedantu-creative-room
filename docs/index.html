@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="license" href="credits.txt"><title>Vedantu Creative Room</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+<main><div id="stage"><div id="view" role="region" aria-label="Creative Room"><div id="room">
+  <canvas width="1670" height="942"></canvas></div></div>
+<div id="pan" hidden>
+<button id="prev" aria-label="Explore left"><svg viewBox="0 0 16 16"><path d="M10 1h4v3h-3v3H8v2h3v3h3v3h-4v-2H7v-3H4V6h3V3h3Z"/></svg></button>
+<div>Swipe to explore<span></span></div>
+<button id="next" aria-label="Explore right"><svg viewBox="0 0 16 16"><path transform="translate(16 0) scale(-1 1)" d="M10 1h4v3h-3v3H8v2h3v3h3v3h-4v-2H7v-3H4V6h3V3h3Z"/></svg></button>
+</div></div></main>
+<nav>
+  <button id="team"><svg viewBox="0 0 32 20"><path d="M13 0h6v7h-6zM3 4h6v6H3zM23 4h6v6h-6zM10 11h3V9h6v2h3v9H10zM0 14h3v-2h5v7H0zM24 12h5v2h3v5h-8z"/></svg>Team</button>
+  <button id="sound"><svg viewBox="0 0 24 20"><path d="M0 7h5l8-7v20l-8-7H0zM16 5h2v10h-2zM21 2h2v16h-2z"/></svg><span>Sound off</span></button>
+  <button id="replay"><svg viewBox="0 0 24 20"><path d="M2 1l4 3A10 10 0 1 1 4 16l3-3A6 6 0 1 0 9 7l3 3H2z"/></svg>Replay</button>
+</nav>
+<dialog>
+  <button id="close" aria-label="Close">×</button><section></section></dialog>
+<div id="intro">
+  <canvas id="banks" width="941" height="554"></canvas>
+  <canvas id="logo" width="568" height="156" aria-label="Vedantu Creative Room"></canvas>
+  <button id="skip">Skip</button></div>
+  <script src="js/team.js"></script>
+  <script src="js/intro-audio.js"></script>
+  <script src="js/office.js"></script>
+  <script src="js/walking.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
