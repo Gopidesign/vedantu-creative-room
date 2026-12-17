@@ -1,35 +1,33 @@
 <!doctype html>
 <html lang="en">
-<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="license" href="credits.txt"><title>Vedantu Creative Room</title>
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/layout.css">
-</head>
-<body>
-<main><div id="stage"><div id="view" role="region" aria-label="Creative Room"><div id="room">
-  <canvas width="1670" height="942"></canvas></div></div>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100d21;color:#fff0cb;font:16px monospace;overflow:hidden}main{height:100dvh;display:grid;place-items:center;background:radial-gradient(#543247,#100d21 80%)}#view{max-width:100vw;overflow:auto;scrollbar-width:none}#room{position:relative;width:min(100vw,177.28dvh);aspect-ratio:1670/942;background:url(office.webp) center/cover}canvas{width:100%;height:100%;position:absolute;pointer-events:none}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{border:none;background:none;padding:0}button:hover,a:hover,button:focus-visible{color:#ffc34f;filter:brightness(1.2)}.target{position:absolute;border-radius:16%;touch-action:manipulation}.target{outline:none;-webkit-tap-highlight-color:transparent}
+.target:focus-visible:after{content:attr(aria-label);background:#19142d;color:#ffda82;padding:4px;white-space:nowrap}
+.actor,.tag{cursor:url(pointer.svg) 6 3,pointer;touch-action:manipulation}
+.actor{position:absolute;outline:0;-webkit-tap-highlight-color:transparent}
+.tag:hover{color:inherit;filter:none}.tag,nav,dialog,#hint,#skip{background:#19142d;border:3px solid #ffca67;box-shadow:0 3px #bc531f,0 0 0 2px #1d1023;border-radius:6px}.tag{position:absolute;transform:translate(-50%,-100%);padding:3px 9px;font:bold clamp(12px,1.24vw,22px) monospace;letter-spacing:-.5px;text-shadow:1px 2px #060415;z-index:2}.tag:after{content:'';position:absolute;left:calc(50% - 6px);top:100%;border:6px solid transparent;border-top:8px solid #ffbe54}
+nav{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));padding:6px 0;z-index:3}nav button{min-width:94px;font-weight:bold;display:grid;justify-items:center;gap:3px}nav button+button{border-left:2px solid #ad835a}svg{height:23px;fill:#ffb440}
+dialog{color:inherit;width:min(94vw,620px);max-height:88dvh;padding:26px;overflow:auto}dialog::backdrop{background:#08061ab8;backdrop-filter:blur(4px)}#close{position:absolute;right:10px;top:6px;font-size:30px;width:40px}h2{margin:6px 20px 18px 0;color:#ffbe54;line-height:1.2}p{line-height:1.5}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button,.link{display:block;background:#302644;border:1px solid #624864;padding:10px 4px;border-radius:5px;overflow-wrap:anywhere}.grid img{display:block;width:100%;height:clamp(80px,21vh,180px);object-fit:contain;margin-bottom:6px}.portrait{float:left;width:40%;max-height:42vh;object-fit:contain;margin-right:16px}.links{display:flex;clear:both;gap:8px;padding-top:18px}.link{flex:1;text-align:center;font-weight:bold}.channel{padding:18px;margin:12px auto}.channel small{display:block;margin-top:8px;font-weight:400;overflow-wrap:anywhere}
+#intro{position:fixed;inset:0;overflow:hidden;z-index:5;background:#31275e}
+#intro.opening{background:none}
+#banks{inset:-1%;width:102%;height:102%;image-rendering:pixelated}
+#logo{width:min(89vw,105vh);max-width:61vw;height:auto;left:50%;top:46%;transform:translate(-50%,-50%);image-rendering:pixelated}
+.opening #logo{animation:letter 1.55s both}
+@keyframes letter{0%{opacity:0}16%,79%{opacity:1}100%{opacity:0}}
+@media(max-aspect-ratio:6/5){#banks{width:160%;left:-30%}#logo{max-width:90vw}}
+#skip{position:absolute;bottom:24px;right:24px;pointer-events:auto;padding:8px 18px}#hint{position:fixed;top:15px;left:50%;transform:translateX(-50%);padding:6px 12px;z-index:4;white-space:nowrap}
+
+</style>
+<link rel="stylesheet" href="layout.css?v=26">
+<main><div id="stage"><div id="view" role="region" aria-label="Creative Room"><div id="room"><canvas width="1670" height="942"></canvas></div></div>
 <div id="pan" hidden>
 <button id="prev" aria-label="Explore left"><svg viewBox="0 0 16 16"><path d="M10 1h4v3h-3v3H8v2h3v3h3v3h-4v-2H7v-3H4V6h3V3h3Z"/></svg></button>
 <div>Swipe to explore<span></span></div>
 <button id="next" aria-label="Explore right"><svg viewBox="0 0 16 16"><path transform="translate(16 0) scale(-1 1)" d="M10 1h4v3h-3v3H8v2h3v3h3v3h-4v-2H7v-3H4V6h3V3h3Z"/></svg></button>
 </div></div></main>
-<nav>
-  <button id="team"><svg viewBox="0 0 32 20"><path d="M13 0h6v7h-6zM3 4h6v6H3zM23 4h6v6h-6zM10 11h3V9h6v2h3v9H10zM0 14h3v-2h5v7H0zM24 12h5v2h3v5h-8z"/></svg>Team</button>
-  <button id="sound"><svg viewBox="0 0 24 20"><path d="M0 7h5l8-7v20l-8-7H0zM16 5h2v10h-2zM21 2h2v16h-2z"/></svg><span>Sound off</span></button>
-  <button id="replay"><svg viewBox="0 0 24 20"><path d="M2 1l4 3A10 10 0 1 1 4 16l3-3A6 6 0 1 0 9 7l3 3H2z"/></svg>Replay</button>
-</nav>
-<dialog>
-  <button id="close" aria-label="Close">×</button><section></section></dialog>
-<div id="intro">
-  <canvas id="banks" width="941" height="554"></canvas>
-  <canvas id="logo" width="568" height="156" aria-label="Vedantu Creative Room"></canvas>
-  <button id="skip">Skip</button></div>
-  <script src="js/team.js"></script>
-  <script src="js/intro-audio.js"></script>
-  <script src="js/office.js"></script>
-  <script src="js/walking.js"></script>
-  <script src="js/scene.js"></script>
-  <script src="js/main.js"></script>
-</body>
-</html>
+<nav><button id="team"><svg viewBox="0 0 32 20"><path d="M13 0h6v7h-6zM3 4h6v6H3zM23 4h6v6h-6zM10 11h3V9h6v2h3v9H10zM0 14h3v-2h5v7H0zM24 12h5v2h3v5h-8z"/></svg>Team</button><button id="vedantu-story" aria-label="Know more about Vedantu"><svg viewBox="0 0 24 20"><path d="M2 2h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H2zM22 2h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z"/></svg><span>Our story</span></button><button id="sound"><svg viewBox="0 0 24 20"><path d="M0 7h5l8-7v20l-8-7H0zM16 5h2v10h-2zM21 2h2v16h-2z"/></svg><span>Sound off</span></button><button id="replay"><svg viewBox="0 0 24 20"><path d="M2 1l4 3A10 10 0 1 1 4 16l3-3A6 6 0 1 0 9 7l3 3H2z"/></svg>Replay</button></nav>
+<dialog><button id="close" aria-label="Close">×</button><section></section></dialog>
+<div id="intro"><canvas id="banks" width="941" height="554"></canvas><canvas id="logo" width="568" height="156" aria-label="Vedantu Creative Room"></canvas><button id="skip">Skip</button></div>
+<script src="room-sidewalk.js"></script><script src="story.js?v=26"></script></html>
